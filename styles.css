@@ -1,0 +1,611 @@
+/* ===== CSS Variables ===== */
+:root {
+    --pink-light: #FFE4EC;
+    --pink-main: #FF6B9D;
+    --pink-dark: #E91E63;
+    --pink-soft: #FFC1D3;
+    --lavender: #E8D5F2;
+    --peach: #FFECD2;
+    --cream: #FFF8F0;
+    --blush: #FFB6C1;
+    --red-soft: #FF7B7B;
+    --white: #FFFFFF;
+    --shadow-soft: rgba(255, 107, 157, 0.2);
+    --shadow-medium: rgba(255, 107, 157, 0.3);
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, var(--pink-light) 0%, var(--lavender) 50%, var(--peach) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ===== Floating Hearts Background ===== */
+.hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    animation: floatUp 8s ease-in-out infinite;
+    user-select: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg) scale(1);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* ===== Main Container ===== */
+.container {
+    text-align: center;
+    padding: 2rem;
+    z-index: 10;
+    position: relative;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* ===== Character ===== */
+.character-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.teddy {
+    width: 180px;
+    height: auto;
+    transition: transform 0.3s ease;
+    animation: bounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+.teddy.happy {
+    animation: happyBounce 0.5s ease-in-out;
+}
+
+.teddy.shocked {
+    animation: shocked 0.4s ease-in-out;
+}
+
+.teddy.tease {
+    animation: tease 0.5s ease-in-out;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes happyBounce {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    50% {
+        transform: scale(1.15) rotate(5deg);
+    }
+
+    75% {
+        transform: scale(1.1) rotate(-3deg);
+    }
+}
+
+@keyframes shocked {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.1) translateX(-5px);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+
+    75% {
+        transform: scale(1.05) translateX(5px);
+    }
+}
+
+@keyframes tease {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+.character-message {
+    position: absolute;
+    top: -20px;
+    right: -80px;
+    background: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--pink-dark);
+    box-shadow: 0 4px 15px var(--shadow-soft);
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.character-message.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.character-message::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--white);
+}
+
+/* ===== Question ===== */
+.question {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 0 var(--white);
+    line-height: 1.3;
+}
+
+.heart-emoji {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ===== Buttons Container ===== */
+.buttons-container {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 80px;
+    position: relative;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 1rem 2.5rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Yes Button */
+.btn-yes {
+    background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-dark) 100%);
+    color: var(--white);
+    box-shadow: 0 8px 25px var(--shadow-medium),
+        0 0 0 0 rgba(255, 107, 157, 0.4);
+}
+
+.btn-yes:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 12px 35px var(--shadow-medium),
+        0 0 30px rgba(255, 107, 157, 0.4);
+}
+
+.btn-yes:active {
+    transform: scale(1.05);
+}
+
+.btn-yes::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    transform: rotate(45deg);
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+
+    0%,
+    100% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    50% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+/* No Button */
+.btn-no {
+    background: linear-gradient(135deg, var(--lavender) 0%, var(--pink-soft) 100%);
+    color: var(--pink-dark);
+    box-shadow: 0 6px 20px rgba(232, 213, 242, 0.5);
+    transition: all 0.2s ease;
+}
+
+.btn-no:hover {
+    transform: scale(0.95);
+}
+
+.btn-no.moving {
+    position: fixed;
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-no.shrink {
+    transform: scale(0.8);
+}
+
+.btn-no.wiggle {
+    animation: wiggle 0.5s ease-in-out;
+}
+
+.btn-no.rotate {
+    animation: rotate 0.5s ease-in-out;
+}
+
+.btn-no.fade-move {
+    animation: fadeMove 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-15deg);
+    }
+
+    75% {
+        transform: rotate(15deg);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeMove {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ===== Success Overlay ===== */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 228, 236, 0.98) 0%, rgba(255, 193, 211, 0.98) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.success-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-content {
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+}
+
+.success-teddy {
+    width: 250px;
+    height: auto;
+    animation: successBounce 1s ease-in-out infinite;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.15));
+}
+
+.peach-goma-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.peach-goma {
+    width: 280px;
+    height: auto;
+    animation: none;
+}
+
+@keyframes successBounce {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-20px) scale(1.05);
+    }
+}
+
+.success-message {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin: 1rem 0;
+    animation: popIn 0.5s ease-out 0.3s both;
+}
+
+.success-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--pink-main);
+    animation: popIn 0.5s ease-out 0.5s both;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 15px;
+    height: 15px;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Floating Hearts in Success */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.success-heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatUpSuccess 3s ease-out forwards;
+}
+
+@keyframes floatUpSuccess {
+    0% {
+        transform: translateY(0) scale(0);
+        opacity: 0;
+    }
+
+    20% {
+        transform: translateY(-20px) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Heart Burst */
+.heart-burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.burst-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: burst 1s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .teddy {
+        width: 140px;
+    }
+
+    .question {
+        font-size: 1.6rem;
+    }
+
+    .btn {
+        padding: 0.9rem 2rem;
+        font-size: 1.1rem;
+    }
+
+    .buttons-container {
+        gap: 1rem;
+    }
+
+    .character-message {
+        right: -60px;
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+
+    .success-message {
+        font-size: 2.2rem;
+    }
+
+    .success-text {
+        font-size: 1.1rem;
+    }
+
+    .success-teddy {
+        width: 150px;
+    }
+}
+
+@media (max-width: 400px) {
+    .buttons-container {
+        flex-direction: column;
+    }
+
+    .character-message {
+        right: -40px;
+        top: -30px;
+    }
+}
